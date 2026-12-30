@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101a35">
+    <title>Stellar Classification | AI Prediction</title>
+    <style>
+        :root {
+            --navy: #101a35;
+            --blue: #4263eb;
+            --cyan: #35c6d5;
+            --ink: #1c2742;
+            --muted: #68758e;
+            --line: #e1e7f1;
+            --surface: #ffffff;
+            --bg: #f4f7fc;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 38px 18px;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 8% 4%, rgba(66,99,235,.12), transparent 26rem),
+                radial-gradient(circle at 94% 15%, rgba(53,198,213,.12), transparent 24rem),
+                var(--bg);
+        }
+        .container {
+            width: min(100%, 960px);
+            margin: 0 auto;
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid rgba(225,231,241,.9);
+            border-radius: 22px;
+            box-shadow: 0 18px 55px rgba(26, 43, 82, .10);
+        }
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 38px 42px 34px;
+            color: white;
+            background: linear-gradient(125deg, #101a35 0%, #1b3263 58%, #245b82 100%);
+        }
+        .hero::after {
+            content: "✦";
+            position: absolute;
+            right: 52px;
+            top: 10px;
+            color: rgba(255,255,255,.10);
+            font-size: 150px;
+            line-height: 1;
+        }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 11px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 30px;
+            color: #c8e9ff;
+            background: rgba(255,255,255,.08);
+            font-size: 11px;
+            font-weight: 750;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+        h1 { margin: 17px 0 9px; font-size: clamp(28px, 5vw, 40px); letter-spacing: -.9px; }
+        .subtitle { max-width: 620px; margin: 0; color: #d3def2; line-height: 1.65; font-size: 15px; }
+        form { padding: 30px 42px 38px; }
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin: 3px 0 8px;
+            color: #243b69;
+            font-size: 18px;
+        }
+        .section-number {
+            display: grid;
+            place-items: center;
+            width: 29px;
+            height: 29px;
+            flex: 0 0 29px;
+            border-radius: 9px;
+            color: #3158cb;
+            background: #edf2ff;
+            font-size: 13px;
+            font-weight: 800;
+        }
+        .section-note { margin: 0 0 19px 40px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 19px; }
+        .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+        label { color: #34415d; font-size: 13px; font-weight: 700; }
+        .field small { color: #8792a6; font-size: 11px; line-height: 1.35; }
+        input {
+            width: 100%;
+            min-height: 45px;
+            padding: 11px 13px;
+            border: 1px solid #d7dfeb;
+            border-radius: 9px;
+            outline: none;
+            color: #1c2742;
+            background: #fbfcff;
+            font: inherit;
+            font-size: 14px;
+            transition: border-color .18s, box-shadow .18s, background .18s;
+        }
+        input::placeholder { color: #a2adbf; }
+        input:focus { border-color: #6682ed; background: #fff; box-shadow: 0 0 0 3px rgba(66,99,235,.12); }
+        input:invalid:not(:placeholder-shown) { border-color: #d97777; }
+        .divider { height: 1px; margin: 29px 0 25px; background: var(--line); }
+        .hint {
+            margin: 20px 0 0;
+            padding: 13px 15px;
+            border: 1px solid #dce8fb;
+            border-radius: 10px;
+            color: #526581;
+            background: #f5f9ff;
+            font-size: 12px;
+            line-height: 1.55;
+        }
+        .hint strong { color: #294d91; }
+        button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 51px;
+            margin-top: 24px;
+            border: 0;
+            border-radius: 10px;
+            color: white;
+            background: linear-gradient(100deg, #4263eb, #287fc2);
+            box-shadow: 0 8px 18px rgba(57, 99, 210, .22);
+            font: inherit;
+            font-size: 15px;
+            font-weight: 750;
+            cursor: pointer;
+            transition: transform .18s, filter .18s;
+        }
+        button:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        button:focus-visible { outline: 3px solid #9bb2ff; outline-offset: 3px; }
+        .result {
+            margin-top: 23px;
+            padding: 19px;
+            border: 1px solid #b9e7d3;
+            border-radius: 12px;
+            color: #145b42;
+            background: #effbf5;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 750;
+            line-height: 1.5;
+        }
+        .footer { padding: 0 42px 25px; color: #8a95a8; text-align: center; font-size: 11px; }
+        @media (max-width: 640px) {
+            body { padding: 15px 10px; }
+            .hero { padding: 29px 23px 26px; }
+            .hero::after { right: 12px; font-size: 100px; }
+            form { padding: 25px 22px 28px; }
+            .form-grid { grid-template-columns: 1fr; gap: 14px; }
+            .footer { padding: 0 20px 22px; }
+            .section-note { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <header class="hero">
+            <span class="eyebrow">✦ Machine Learning · Astronomy</span>
+            <h1>Stellar Classification</h1>
+            <p class="subtitle">Discover whether an astronomical object is a Galaxy, Star, or Quasar using photometric measurements and a trained machine learning model.</p>
+        </header>
+
+        <form action="/predict" method="post">
+            <section aria-labelledby="coordinates-heading">
+                <h2 class="section-heading" id="coordinates-heading">
+                    <span class="section-number">01</span> Astronomical Coordinates
+                </h2>
+                <p class="section-note">Enter the object's position measurements from the astronomical dataset.</p>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="alpha">Right Ascension (alpha)</label>
+                        <input id="alpha" type="number" name="alpha" step="any" placeholder="e.g. 135.689" required>
+                        <small>Right ascension coordinate</small>
+                    </div>
+                    <div class="field">
+                        <label for="delta">Declination (delta)</label>
+                        <input id="delta" type="number" name="delta" step="any" placeholder="e.g. 32.494" required>
+                        <small>Declination coordinate</small>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <section aria-labelledby="photometry-heading">
+                <h2 class="section-heading" id="photometry-heading">
+                    <span class="section-number">02</span> Photometric Measurements
+                </h2>
+                <p class="section-note">Provide the five-band photometric readings (u, g, r, i, z).</p>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="u">u-band</label>
+                        <input id="u" type="number" name="u" step="any" placeholder="Enter u value" required>
+                    </div>
+                    <div class="field">
+                        <label for="g">g-band</label>
+                        <input id="g" type="number" name="g" step="any" placeholder="Enter g value" required>
+                    </div>
+                    <div class="field">
+                        <label for="r">r-band</label>
+                        <input id="r" type="number" name="r" step="any" placeholder="Enter r value" required>
+                    </div>
+                    <div class="field">
+                        <label for="i">i-band</label>
+                        <input id="i" type="number" name="i" step="any" placeholder="Enter i value" required>
+                    </div>
+                    <div class="field">
+                        <label for="z">z-band</label>
+                        <input id="z" type="number" name="z" step="any" placeholder="Enter z value" required>
+                    </div>
+                    <div class="field">
+                        <label for="redshift">Redshift</label>
+                        <input id="redshift" type="number" name="redshift" step="any" placeholder="Enter redshift value" required>
+                        <small>Measured redshift of the object</small>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <section aria-labelledby="colour-heading">
+                <h2 class="section-heading" id="colour-heading">
+                    <span class="section-number">03</span> Engineered Colour Features
+                </h2>
+                <p class="section-note">These four colour-index features are calculated automatically from the five photometric readings.</p>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="u_g">u − g (u_g)</label>
+                        <input id="u_g" type="number" name="u_g" step="any" readonly placeholder="u minus g" required>
+                    </div>
+                    <div class="field">
+                        <label for="g_r">g − r (g_r)</label>
+                        <input id="g_r" type="number" name="g_r" step="any" readonly placeholder="g minus r" required>
+                    </div>
+                    <div class="field">
+                        <label for="r_i">r − i (r_i)</label>
+                        <input id="r_i" type="number" name="r_i" step="any" readonly placeholder="r minus i" required>
+                    </div>
+                    <div class="field">
+                        <label for="i_z">i − z (i_z)</label>
+                        <input id="i_z" type="number" name="i_z" step="any" readonly placeholder="i minus z" required>
+                    </div>
+                </div>
+                <p class="hint"><strong>Tip:</strong> These engineered features are calculated as u − g, g − r, r − i, and i − z. The colour-index fields update automatically from the photometric readings above.</p>
+            </section>
+
+            <button type="submit">✦ &nbsp; Classify Astronomical Object</button>
+
+            {% if prediction_text %}
+                <div class="result" role="status" aria-live="polite">{{ prediction_text }}</div>
+            {% endif %}
+        </form>
+        <footer class="footer">Stellar Classification Project · Galaxy · Star · Quasar (QSO)</footer>
+    </main>
+
+    <script>
+        // Keep engineered colour features consistent with the notebook definitions.
+        const colourPairs = [['u_g', 'u', 'g'], ['g_r', 'g', 'r'], ['r_i', 'r', 'i'], ['i_z', 'i', 'z']];
+        function updateColourFeatures() {
+            for (const [output, first, second] of colourPairs) {
+                const a = document.getElementById(first).value;
+                const b = document.getElementById(second).value;
+                document.getElementById(output).value =
+                    a !== '' && b !== '' ? String(Number(a) - Number(b)) : '';
+            }
+        }
+        ['u', 'g', 'r', 'i', 'z'].forEach(id =>
+            document.getElementById(id).addEventListener('input', updateColourFeatures)
+        );
+    </script>
+</body>
+</html>
